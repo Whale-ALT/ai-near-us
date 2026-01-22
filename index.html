@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI ใกล้ตัวเรา - เว็บไซต์การเรียนการสอน</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .ai-icon {
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .quiz-option {
+      transition: all 0.2s ease;
+    }
+
+    .quiz-option:hover {
+      transform: scale(1.02);
+    }
+
+    .quiz-option.correct {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+    }
+
+    .quiz-option.incorrect {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+    }
+
+    .section-header {
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .section-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);
+      border-radius: 2px;
+    }
+
+    .info-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .game-card {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .game-card:hover:not(:disabled) {
+      transform: scale(1.05);
+    }
+
+    .game-card:disabled {
+      cursor: not-allowed;
+    }
+
+    .ebook-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .ebook-content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .ebook-content::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 10px;
+    }
+
+    .ebook-content::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto bg-gradient-to-br from-sky-50 to-blue-50">
+  <div class="w-full min-h-full"><!-- Hero Section -->
+   <section class="gradient-bg text-white py-20 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="ai-icon text-6xl mb-6">
+      🤖
+     </div>
+     <h1 id="site-title" class="text-5xl font-bold mb-4">AI ใกล้ตัวเรา</h1>
+     <p id="site-subtitle" class="text-xl opacity-90 mb-8">ค้นพบโลกแห่ง AI ที่อยู่รอบตัวเรา</p><button onclick="scrollToSection('intro')" class="bg-white text-sky-600 px-8 py-3 rounded-full font-semibold hover:bg-sky-50 transition-all shadow-lg"> เริ่มเรียนรู้เลย 🚀 </button>
+    </div>
+   </section><!-- Introduction Section -->
+   <section id="intro" class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center section-header inline-block"><span id="lesson-title">AI คืออะไร?</span></h2>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div class="info-card rounded-2xl p-8 shadow-xl card-hover">
+       <div class="text-5xl mb-4">
+        🧠
+       </div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-4">ปัญญาประดิษฐ์ (AI)</h3>
+       <p class="text-gray-600 leading-relaxed">คือระบบคอมพิวเตอร์ที่สามารถเรียนรู้ คิด และตัดสินใจได้เหมือนมนุษย์ โดยใช้ข้อมูลและการเรียนรู้จากประสบการณ์</p>
+      </div>
+      <div class="info-card rounded-2xl p-8 shadow-xl card-hover">
+       <div class="text-5xl mb-4">
+        ✨
+       </div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-4">AI ในชีวิตประจำวัน</h3>
+       <p class="text-gray-600 leading-relaxed">เราใช้ AI ทุกวันโดยไม่รู้ตัว เช่น การแนะนำเพลงที่ชอบ การแปลภาษา หรือการแชทกับผู้ช่วยเสมือนจริง</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- AI Examples Section -->
+   <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center section-header inline-block">ตัวอย่าง AI ใกล้ตัว</h2>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 shadow-lg card-hover">
+       <div class="text-4xl mb-3">
+        📱
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">แอปโซเชียลมีเดีย</h3>
+       <p class="text-gray-600">แนะนำเนื้อหาที่คุณสนใจ จดจำใบหน้าในรูปภาพ</p>
+      </div>
+      <div class="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-6 shadow-lg card-hover">
+       <div class="text-4xl mb-3">
+        🎵
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">แอปฟังเพลง</h3>
+       <p class="text-gray-600">แนะนำเพลงใหม่ตามความชอบของคุณ</p>
+      </div>
+      <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl p-6 shadow-lg card-hover">
+       <div class="text-4xl mb-3">
+        🚗
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">แอปแผนที่</h3>
+       <p class="text-gray-600">หาเส้นทางที่เร็วที่สุด คาดการณ์การจราจร</p>
+      </div>
+      <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-lg card-hover">
+       <div class="text-4xl mb-3">
+        🎮
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">เกม</h3>
+       <p class="text-gray-600">ตัวละครที่ฉลาดและท้าทายความสามารถ</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 shadow-lg card-hover">
+       <div class="text-4xl mb-3">
+        💬
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">แชทบอท</h3>
+       <p class="text-gray-600">ตอบคำถามและช่วยเหลือตลอด 24 ชั่วโมง</p>
+      </div>
+      <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-6 shadow-lg card-hover">
+       <div class="text-4xl mb-3">
+        📷
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">กล้องมือถือ</h3>
+       <p class="text-gray-600">ปรับภาพให้สวยงามอัตโนมัติ</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Pros and Cons Section -->
+   <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center section-header inline-block">ข้อดีและข้อควรระวัง</h2>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg">
+       <h3 class="text-2xl font-bold text-green-700 mb-6 flex items-center"><span class="text-3xl mr-3">👍</span> ข้อดีของ AI</h3>
+       <ul class="space-y-4">
+        <li class="flex items-start"><span class="text-green-600 mr-3 text-xl">✓</span> <span class="text-gray-700">ช่วยทำงานได้เร็วและแม่นยำ</span></li>
+        <li class="flex items-start"><span class="text-green-600 mr-3 text-xl">✓</span> <span class="text-gray-700">ช่วยในการเรียนรู้และค้นคว้า</span></li>
+        <li class="flex items-start"><span class="text-green-600 mr-3 text-xl">✓</span> <span class="text-gray-700">ทำงานได้ตลอด 24 ชั่วโมง</span></li>
+        <li class="flex items-start"><span class="text-green-600 mr-3 text-xl">✓</span> <span class="text-gray-700">วิเคราะห์ข้อมูลจำนวนมากได้</span></li>
+       </ul>
+      </div>
+      <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-8 shadow-lg">
+       <h3 class="text-2xl font-bold text-orange-700 mb-6 flex items-center"><span class="text-3xl mr-3">⚠️</span> ข้อควรระวัง</h3>
+       <ul class="space-y-4">
+        <li class="flex items-start"><span class="text-orange-600 mr-3 text-xl">!</span> <span class="text-gray-700">ควรตรวจสอบความถูกต้องของข้อมูล</span></li>
+        <li class="flex items-start"><span class="text-orange-600 mr-3 text-xl">!</span> <span class="text-gray-700">ระวังการใช้ข้อมูลส่วนตัว</span></li>
+        <li class="flex items-start"><span class="text-orange-600 mr-3 text-xl">!</span> <span class="text-gray-700">ไม่ควรพึ่งพา AI มากเกินไป</span></li>
+        <li class="flex items-start"><span class="text-orange-600 mr-3 text-xl">!</span> <span class="text-gray-700">คิดวิเคราะห์ด้วยตนเองเสมอ</span></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Interactive Quiz Section -->
+   <section class="py-16 px-6 bg-white">
+    <div class="max-w-4xl mx-auto">
+     <h2 id="quiz-title" class="text-4xl font-bold text-gray-800 mb-12 text-center section-header inline-block">ทดสอบความรู้ 📝</h2>
+     <div id="quiz-container" class="bg-gradient-to-br from-sky-50 to-blue-100 rounded-2xl p-8 shadow-xl">
+      <div id="quiz-question" class="text-2xl font-bold text-gray-800 mb-6"></div>
+      <div id="quiz-options" class="space-y-4"></div>
+      <div id="quiz-result" class="mt-6 text-center text-xl font-semibold hidden"></div><button id="next-question" onclick="nextQuestion()" class="mt-6 bg-gradient-to-r from-sky-500 to-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition-all shadow-lg w-full hidden"> คำถามถัดไป → </button>
+     </div>
+     <div class="text-center mt-8">
+      <p class="text-gray-600">คะแนน: <span id="score" class="font-bold text-sky-600">0</span> / <span id="total" class="font-bold">0</span></p>
+     </div>
+    </div>
+   </section><!-- Learning Resources Section -->
+   <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center section-header inline-block">สื่อการเรียนรู้เสริม</h2>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><button onclick="openResource('story')" class="info-card rounded-2xl p-6 shadow-lg card-hover text-center">
+       <div class="text-5xl mb-4">
+        📚
+       </div><h3 class="text-xl font-bold text-gray-800 mb-2">นิทาน E-book</h3><p class="text-gray-600 text-sm">เรื่องราวเอไอโร่ผู้ใจดี</p></button> <button onclick="openResource('game')" class="info-card rounded-2xl p-6 shadow-lg card-hover text-center">
+       <div class="text-5xl mb-4">
+        🎮
+       </div><h3 class="text-xl font-bold text-gray-800 mb-2">เกมจับคู่ AI</h3><p class="text-gray-600 text-sm">เล่นและเรียนรู้ไปด้วยกัน</p></button> <button onclick="openResource('infographic')" class="info-card rounded-2xl p-6 shadow-lg card-hover text-center">
+       <div class="text-5xl mb-4">
+        📊
+       </div><h3 class="text-xl font-bold text-gray-800 mb-2">AI ในชีวิตจริง</h3><p class="text-gray-600 text-sm">ตัวอย่างแอปที่ใช้ AI</p></button>
+     </div>
+    </div>
+   </section><!-- Resource Modal -->
+   <div id="resource-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90%] overflow-y-auto p-8 shadow-2xl relative"><button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-3xl z-10">×</button>
+     <div id="modal-content"></div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="gradient-bg text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="text-4xl mb-4">
+      🤖
+     </div>
+     <p id="footer-text" class="text-xl mb-6">เรียนรู้ AI ไปด้วยกัน</p>
+     <p class="text-sm opacity-75 mb-2">© 2024 เว็บไซต์การเรียนการสอน AI ใกล้ตัวเรา</p>
+     <p class="text-sm opacity-75">Editor: Atthaphon Jaikaew</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: "AI ใกล้ตัวเรา",
+      site_subtitle: "ค้นพบโลกแห่ง AI ที่อยู่รอบตัวเรา",
+      lesson_title: "AI คืออะไร?",
+      quiz_title: "ทดสอบความรู้",
+      footer_text: "เรียนรู้ AI ไปด้วยกัน",
+      background_color: "#eff6ff",
+      surface_color: "#ffffff",
+      text_color: "#1e3a8a",
+      primary_action_color: "#3b82f6",
+      secondary_action_color: "#60a5fa",
+      font_family: "Sarabun",
+      font_size: 16
+    };
+
+    const quizQuestions = [
+      {
+        question: "AI ย่อมาจากอะไร?",
+        options: ["Artificial Intelligence", "Advanced Information", "Automated Internet", "Application Interface"],
+        correct: 0
+      },
+      {
+        question: "ข้อใดไม่ใช่ตัวอย่างการใช้ AI ในชีวิตประจำวัน?",
+        options: ["แอปแปลภาษา", "การแนะนำเพลง", "การเขียนด้วยปากกา", "ผู้ช่วยเสมือนจริง"],
+        correct: 2
+      },
+      {
+        question: "ข้อควรระวังในการใช้ AI คือข้อใด?",
+        options: ["ใช้ AI ทุกเรื่อง", "ตรวจสอบความถูกต้องของข้อมูล", "ไม่ต้องคิดวิเคราะห์", "เชื่อ AI 100%"],
+        correct: 1
+      },
+      {
+        question: "ข้อดีของ AI คือข้อใด?",
+        options: ["ทำงานช้า", "ผิดพลาดบ่อย", "ทำงานได้ตลอด 24 ชั่วโมง", "ไม่สามารถเรียนรู้ได้"],
+        correct: 2
+      },
+      {
+        question: "AI สามารถเรียนรู้จากอะไรได้บ้าง?",
+        options: ["ข้อมูลและประสบการณ์", "เฉพาะหนังสือ", "เฉพาะคำสั่ง", "ไม่สามารถเรียนรู้ได้"],
+        correct: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+    let ebookPage = 1;
+    let gameScore = 0;
+    let selectedApp = null;
+    let selectedUse = null;
+
+    const appUseMatches = {
+      'instagram': 'facerecog',
+      'spotify': 'recommend',
+      'maps': 'route',
+      'chatgpt': 'chat'
+    };
+
+    function loadQuestion() {
+      const question = quizQuestions[currentQuestion];
+      document.getElementById('quiz-question').textContent = `คำถามที่ ${currentQuestion + 1}: ${question.question}`;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      question.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'quiz-option bg-white p-4 rounded-xl shadow-md hover:shadow-lg text-left w-full';
+        button.textContent = option;
+        button.onclick = () => checkAnswer(index);
+        optionsContainer.appendChild(button);
+      });
+
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('next-question').classList.add('hidden');
+      document.getElementById('total').textContent = quizQuestions.length;
+      answered = false;
+    }
+
+    function checkAnswer(selected) {
+      if (answered) return;
+      
+      answered = true;
+      const question = quizQuestions[currentQuestion];
+      const options = document.getElementById('quiz-options').children;
+      
+      if (selected === question.correct) {
+        options[selected].classList.add('correct');
+        document.getElementById('quiz-result').textContent = '✓ ถูกต้อง! เก่งมาก';
+        document.getElementById('quiz-result').className = 'mt-6 text-center text-xl font-semibold text-green-600';
+        score++;
+        document.getElementById('score').textContent = score;
+      } else {
+        options[selected].classList.add('incorrect');
+        options[question.correct].classList.add('correct');
+        document.getElementById('quiz-result').textContent = '❌ ไม่ถูกต้อง ลองใหม่อีกครั้ง';
+        document.getElementById('quiz-result').className = 'mt-6 text-center text-xl font-semibold text-red-600';
+      }
+      
+      document.getElementById('quiz-result').classList.remove('hidden');
+      
+      if (currentQuestion < quizQuestions.length - 1) {
+        document.getElementById('next-question').classList.remove('hidden');
+      } else {
+        setTimeout(() => {
+          showFinalScore();
+        }, 2000);
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizQuestions.length) {
+        loadQuestion();
+      }
+    }
+
+    function showFinalScore() {
+      const percentage = (score / quizQuestions.length * 100).toFixed(0);
+      let message = '';
+      let emoji = '';
+      
+      if (percentage >= 80) {
+        emoji = '🎉';
+        message = 'ยอดเยี่ยม! คุณเข้าใจเรื่อง AI เป็นอย่างดี';
+      } else if (percentage >= 60) {
+        emoji = '👍';
+        message = 'ดีมาก! คุณมีความรู้เกี่ยวกับ AI';
+      } else {
+        emoji = '📚';
+        message = 'ไม่เป็นไร ลองอ่านบทเรียนอีกครั้งนะ';
+      }
+      
+      document.getElementById('quiz-question').textContent = `${emoji} สรุปผลการทำแบบทดสอบ`;
+      document.getElementById('quiz-options').innerHTML = `
+        <div class="text-center py-8">
+          <p class="text-3xl font-bold text-blue-600 mb-4">คะแนนของคุณ: ${score}/${quizQuestions.length}</p>
+          <p class="text-xl text-gray-700 mb-6">${percentage}%</p>
+          <p class="text-lg text-gray-600">${message}</p>
+        </div>
+      `;
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('next-question').innerHTML = 'ทำแบบทดสอบอีกครั้ง 🔄';
+      document.getElementById('next-question').onclick = resetQuiz;
+      document.getElementById('next-question').classList.remove('hidden');
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      document.getElementById('score').textContent = score;
+      document.getElementById('next-question').onclick = nextQuestion;
+      loadQuestion();
+    }
+
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function getEbookContent() {
+      const pages = [
+        {
+          title: '📖 บทที่ 1: จุดเริ่มต้นของเอไอโร่',
+          content: `
+            <div class="prose max-w-none">
+              <p class="text-gray-700 leading-relaxed mb-4">
+                ในโลกแห่งอนาคต มีหุ่นยนต์ตัวน้อยชื่อว่า <strong class="text-blue-600">"เอไอโร่"</strong> 
+                ที่ถูกสร้างขึ้นมาเพื่อช่วยเหลือเด็กๆ ในการเรียนรู้
+              </p>
+              <p class="text-gray-700 leading-relaxed mb-4">
+                เอไอโร่มีรูปร่างน่ารัก สีฟ้าสดใส มีหน้าจอแสดงอารมณ์ต่างๆ 
+                และที่สำคัญที่สุดคือ เอไอโร่สามารถเรียนรู้และปรับตัวได้ทุกวัน
+              </p>
+              <div class="bg-blue-50 p-4 rounded-lg my-4">
+                <p class="text-center text-5xl mb-2">🤖</p>
+                <p class="text-center text-sm text-gray-600 italic">"สวัสดีเพื่อนๆ ฉันคือเอไอโร่ ผู้ช่วยเรียนตัวน้อย!"</p>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                วันหนึ่ง โรงเรียนของเอไอโร่ได้รับนักเรียนใหม่ชื่อ <strong class="text-purple-600">"นิดา"</strong> 
+                เด็กหญิงที่กำลังมีปัญหาในการทำการบ้านคณิตศาสตร์
+              </p>
+            </div>
+          `
+        },
+        {
+          title: '📖 บทที่ 2: การช่วยเหลือที่ชาญฉลาด',
+          content: `
+            <div class="prose max-w-none">
+              <p class="text-gray-700 leading-relaxed mb-4">
+                นิดานั่งมองการบ้านด้วยสีหน้างุนงง เอไอโร่เห็นดังนั้นจึงเข้ามาช่วยเหลือ
+              </p>
+              <div class="bg-purple-50 p-4 rounded-lg my-4">
+                <p class="font-semibold text-purple-800 mb-2">💬 นิดา: "เอไอโร่ช่วยทำการบ้านให้หน่อยได้ไหม?"</p>
+                <p class="font-semibold text-blue-800">🤖 เอไอโร่: "ฉันช่วยได้ แต่ไม่ใช่ทำแทนนะ มาลองคิดดูด้วยกันเถอะ!"</p>
+              </div>
+              <p class="text-gray-700 leading-relaxed mb-4">
+                เอไอโร่ไม่ได้ให้คำตอบโดยตรง แต่ใช้คำถามชี้แนะให้นิดาคิดเอง:
+              </p>
+              <div class="bg-yellow-50 p-4 rounded-lg my-4 space-y-2">
+                <p class="text-gray-700">❓ "ลองดูตัวเลขในโจทย์สิ มีอะไรบ้าง?"</p>
+                <p class="text-gray-700">❓ "ถ้าเราแบ่งปัญหาเป็นส่วนเล็กๆ จะง่ายขึ้นไหม?"</p>
+                <p class="text-gray-700">❓ "ลองวาดรูปประกอบดูสิ จะช่วยให้เข้าใจง่ายขึ้นนะ"</p>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                นิดาค่อยๆ เริ่มเข้าใจ และสามารถหาคำตอบได้ด้วยตัวเอง!
+              </p>
+            </div>
+          `
+        },
+        {
+          title: '📖 บทที่ 3: บทเรียนสำคัญ',
+          content: `
+            <div class="prose max-w-none">
+              <p class="text-gray-700 leading-relaxed mb-4">
+                หลังจากนั้นนิดาก็ทำการบ้านได้สำเร็จ เธอรู้สึกภูมิใจมากที่ได้คิดเอง
+              </p>
+              <div class="bg-green-50 p-4 rounded-lg my-4">
+                <p class="font-semibold text-green-800 mb-2">💬 นิดา: "ขอบคุณเอไอโร่นะ! ตอนแรกฉันคิดว่าทำไม่ได้เลย"</p>
+                <p class="font-semibold text-blue-800">🤖 เอไอโร่: "เห็นไหมล่ะ จริงๆ แล้วเธอทำได้เอง ฉันแค่ช่วยชี้ทางเท่านั้น"</p>
+              </div>
+              <div class="bg-gradient-to-r from-blue-100 to-purple-100 p-6 rounded-lg my-6">
+                <h4 class="text-xl font-bold text-center text-gray-800 mb-4">✨ บทเรียนสำคัญ</h4>
+                <div class="space-y-3 text-gray-700">
+                  <p class="flex items-start">
+                    <span class="text-2xl mr-2">1️⃣</span>
+                    <span><strong>AI เป็นเครื่องมือช่วยเหลือ</strong> ไม่ใช่ตัวทำงานแทนเรา</span>
+                  </p>
+                  <p class="flex items-start">
+                    <span class="text-2xl mr-2">2️⃣</span>
+                    <span><strong>เราต้องคิดวิเคราะห์เอง</strong> อย่าพึ่งพา AI ทุกเรื่อง</span>
+                  </p>
+                  <p class="flex items-start">
+                    <span class="text-2xl mr-2">3️⃣</span>
+                    <span><strong>ใช้ AI อย่างชาญฉลาด</strong> เพื่อพัฒนาตัวเอง</span>
+                  </p>
+                  <p class="flex items-start">
+                    <span class="text-2xl mr-2">4️⃣</span>
+                    <span><strong>ความภูมิใจที่แท้จริง</strong> คือการทำสำเร็จด้วยตัวเอง</span>
+                  </p>
+                </div>
+              </div>
+              <p class="text-center text-gray-600 italic text-lg mt-6">
+                "เทคโนโลยีที่ดีที่สุด คือเทคโนโลยีที่ช่วยให้เราเก่งขึ้น<br>ไม่ใช่ทำให้เราขี้เกียจ" 💫
+              </p>
+            </div>
+          `
+        }
+      ];
+
+      const currentPage = pages[ebookPage - 1];
+      const totalPages = pages.length;
+
+      return `
+        <div class="ebook-container">
+          <div class="mb-4">
+            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+              หน้า ${ebookPage} จาก ${totalPages}
+            </span>
+          </div>
+          
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">${currentPage.title}</h3>
+          
+          <div class="ebook-content" style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+            ${currentPage.content}
+          </div>
+
+          <div class="flex justify-between items-center mt-6 pt-4 border-t">
+            <button 
+              onclick="changeEbookPage(-1)" 
+              ${ebookPage === 1 ? 'disabled' : ''}
+              class="px-6 py-2 rounded-lg font-semibold transition-all ${ebookPage === 1 ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-blue-500 text-white hover:bg-blue-600'}"
+            >
+              ← ย้อนกลับ
+            </button>
+            
+            <div class="flex gap-2">
+              ${Array.from({length: totalPages}, (_, i) => `
+                <div class="w-2 h-2 rounded-full ${i + 1 === ebookPage ? 'bg-blue-500' : 'bg-gray-300'}"></div>
+              `).join('')}
+            </div>
+            
+            <button 
+              onclick="changeEbookPage(1)" 
+              ${ebookPage === totalPages ? 'disabled' : ''}
+              class="px-6 py-2 rounded-lg font-semibold transition-all ${ebookPage === totalPages ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-blue-500 text-white hover:bg-blue-600'}"
+            >
+              ถัดไป →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeEbookPage(direction) {
+      ebookPage += direction;
+      const content = document.getElementById('modal-content');
+      content.innerHTML = getEbookContent();
+    }
+
+    function selectApp(app) {
+      selectedApp = app;
+      document.querySelectorAll('[id^="app-"]').forEach(el => {
+        el.classList.remove('ring-4', 'ring-blue-500', 'scale-105');
+      });
+      document.getElementById('app-' + app).classList.add('ring-4', 'ring-blue-500', 'scale-105');
+      checkMatch();
+    }
+
+    function selectUse(use) {
+      selectedUse = use;
+      document.querySelectorAll('[id^="use-"]').forEach(el => {
+        el.classList.remove('ring-4', 'ring-green-500', 'scale-105');
+      });
+      document.getElementById('use-' + use).classList.add('ring-4', 'ring-green-500', 'scale-105');
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (!selectedApp || !selectedUse) return;
+
+      const feedback = document.getElementById('game-feedback');
+      feedback.classList.remove('hidden');
+
+      if (appUseMatches[selectedApp] === selectedUse) {
+        gameScore += 10;
+        feedback.textContent = '🎉 ถูกต้อง! +10 คะแนน';
+        feedback.className = 'mt-4 text-center font-semibold text-lg text-green-600';
+        
+        document.getElementById('app-' + selectedApp).style.opacity = '0.3';
+        document.getElementById('use-' + selectedUse).style.opacity = '0.3';
+        document.getElementById('app-' + selectedApp).disabled = true;
+        document.getElementById('use-' + selectedUse).disabled = true;
+      } else {
+        feedback.textContent = '❌ ไม่ถูกต้อง ลองใหม่อีกครั้ง';
+        feedback.className = 'mt-4 text-center font-semibold text-lg text-red-600';
+      }
+
+      document.getElementById('game-score').textContent = gameScore;
+
+      selectedApp = null;
+      selectedUse = null;
+
+      setTimeout(() => {
+        document.querySelectorAll('[id^="app-"]').forEach(el => {
+          if (!el.disabled) el.classList.remove('ring-4', 'ring-blue-500', 'scale-105');
+        });
+        document.querySelectorAll('[id^="use-"]').forEach(el => {
+          if (!el.disabled) el.classList.remove('ring-4', 'ring-green-500', 'scale-105');
+        });
+      }, 1000);
+    }
+
+    function openResource(type) {
+      const modal = document.getElementById('resource-modal');
+      const content = document.getElementById('modal-content');
+      
+      let resourceContent = '';
+      
+      switch(type) {
+        case 'story':
+          ebookPage = 1;
+          resourceContent = getEbookContent();
+          break;
+        case 'game':
+          gameScore = 0;
+          selectedApp = null;
+          selectedUse = null;
+          resourceContent = `
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">🎮 เกมจับคู่ AI</h3>
+            <p class="text-gray-600 mb-4">จับคู่แอปพลิเคชันกับการใช้งาน AI ที่เหมาะสม</p>
+            <div class="text-center mb-4">
+              <span class="text-lg font-semibold text-green-600">คะแนน: <span id="game-score">0</span></span>
+            </div>
+            
+            <div class="mb-6">
+              <h4 class="font-semibold text-gray-700 mb-3">เลือกแอปพลิเคชัน:</h4>
+              <div class="grid grid-cols-2 gap-3">
+                <button onclick="selectApp('instagram')" id="app-instagram" class="game-card bg-gradient-to-br from-pink-100 to-purple-100 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                  <div class="text-3xl mb-2">📱</div>
+                  <p class="font-semibold">Instagram</p>
+                </button>
+                <button onclick="selectApp('spotify')" id="app-spotify" class="game-card bg-gradient-to-br from-green-100 to-blue-100 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                  <div class="text-3xl mb-2">🎵</div>
+                  <p class="font-semibold">Spotify</p>
+                </button>
+                <button onclick="selectApp('maps')" id="app-maps" class="game-card bg-gradient-to-br from-blue-100 to-cyan-100 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                  <div class="text-3xl mb-2">🗺️</div>
+                  <p class="font-semibold">Google Maps</p>
+                </button>
+                <button onclick="selectApp('chatgpt')" id="app-chatgpt" class="game-card bg-gradient-to-br from-purple-100 to-pink-100 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                  <div class="text-3xl mb-2">💬</div>
+                  <p class="font-semibold">ChatGPT</p>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-gray-700 mb-3">เลือกการใช้งาน AI:</h4>
+              <div class="grid grid-cols-2 gap-3">
+                <button onclick="selectUse('facerecog')" id="use-facerecog" class="game-card bg-yellow-50 p-4 rounded-lg text-left hover:shadow-lg transition-all">
+                  <p class="font-semibold text-sm">จดจำใบหน้าในรูปภาพ</p>
+                </button>
+                <button onclick="selectUse('recommend')" id="use-recommend" class="game-card bg-yellow-50 p-4 rounded-lg text-left hover:shadow-lg transition-all">
+                  <p class="font-semibold text-sm">แนะนำเพลงตามความชอบ</p>
+                </button>
+                <button onclick="selectUse('route')" id="use-route" class="game-card bg-yellow-50 p-4 rounded-lg text-left hover:shadow-lg transition-all">
+                  <p class="font-semibold text-sm">หาเส้นทางที่เร็วที่สุด</p>
+                </button>
+                <button onclick="selectUse('chat')" id="use-chat" class="game-card bg-yellow-50 p-4 rounded-lg text-left hover:shadow-lg transition-all">
+                  <p class="font-semibold text-sm">สนทนาและตอบคำถาม</p>
+                </button>
+              </div>
+            </div>
+
+            <div id="game-feedback" class="mt-4 text-center font-semibold text-lg hidden"></div>
+          `;
+          break;
+        case 'infographic':
+          resourceContent = `
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">📊 อินโฟกราฟิก: AI ในชีวิตจริง</h3>
+            <div class="space-y-4">
+              <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <div class="flex items-center mb-2">
+                  <span class="text-3xl mr-3">📱</span>
+                  <h4 class="font-bold text-blue-700">Facebook & Instagram</h4>
+                </div>
+                <p class="text-gray-600 text-sm">✓ จดจำใบหน้าเพื่อแท็กเพื่อนอัตโนมัติ</p>
+                <p class="text-gray-600 text-sm">✓ แนะนำโพสต์ที่คุณอาจสนใจ</p>
+                <p class="text-gray-600 text-sm">✓ ตรวจจับเนื้อหาที่ไม่เหมาะสม</p>
+              </div>
+
+              <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border-l-4 border-green-500">
+                <div class="flex items-center mb-2">
+                  <span class="text-3xl mr-3">🎵</span>
+                  <h4 class="font-bold text-green-700">Spotify & Apple Music</h4>
+                </div>
+                <p class="text-gray-600 text-sm">✓ สร้างเพลย์ลิสต์ที่เหมาะกับคุณ</p>
+                <p class="text-gray-600 text-sm">✓ ค้นหาเพลงใหม่ที่คุณอาจชอบ</p>
+                <p class="text-gray-600 text-sm">✓ วิเคราะห์รสนิยมทางดนตรี</p>
+              </div>
+
+              <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border-l-4 border-purple-500">
+                <div class="flex items-center mb-2">
+                  <span class="text-3xl mr-3">🛍️</span>
+                  <h4 class="font-bold text-purple-700">Shopee & Lazada</h4>
+                </div>
+                <p class="text-gray-600 text-sm">✓ แนะนำสินค้าที่คุณสนใจ</p>
+                <p class="text-gray-600 text-sm">✓ ค้นหาด้วยรูปภาพ</p>
+                <p class="text-gray-600 text-sm">✓ แชทบอทตอบคำถามลูกค้า</p>
+              </div>
+
+              <div class="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-lg border-l-4 border-orange-500">
+                <div class="flex items-center mb-2">
+                  <span class="text-3xl mr-3">📺</span>
+                  <h4 class="font-bold text-orange-700">Netflix & YouTube</h4>
+                </div>
+                <p class="text-gray-600 text-sm">✓ แนะนำหนัง/ซีรีส์ที่เหมาะกับคุณ</p>
+                <p class="text-gray-600 text-sm">✓ สร้างคำบรรยายอัตโนมัติ</p>
+                <p class="text-gray-600 text-sm">✓ ปรับคุณภาพวิดีโอตามอินเทอร์เน็ต</p>
+              </div>
+
+              <div class="bg-gradient-to-r from-yellow-50 to-amber-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                <div class="flex items-center mb-2">
+                  <span class="text-3xl mr-3">🚗</span>
+                  <h4 class="font-bold text-yellow-700">Google Maps & Grab</h4>
+                </div>
+                <p class="text-gray-600 text-sm">✓ หาเส้นทางที่เร็วที่สุด</p>
+                <p class="text-gray-600 text-sm">✓ คาดการณ์การจราจร</p>
+                <p class="text-gray-600 text-sm">✓ คำนวณราคาค่าโดยสาร</p>
+              </div>
+            </div>
+          `;
+          break;
+
+      }
+      
+      content.innerHTML = resourceContent;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('resource-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Sarabun, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('site-subtitle').textContent = config.site_subtitle || defaultConfig.site_subtitle;
+      document.getElementById('lesson-title').textContent = config.lesson_title || defaultConfig.lesson_title;
+      document.getElementById('quiz-title').textContent = config.quiz_title || defaultConfig.quiz_title;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+
+      const headings = document.querySelectorAll('h1, h2, h3');
+      headings.forEach(heading => {
+        heading.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        if (heading.tagName === 'H1') {
+          heading.style.fontSize = `${baseSize * 2.5}px`;
+        } else if (heading.tagName === 'H2') {
+          heading.style.fontSize = `${baseSize * 2}px`;
+        } else {
+          heading.style.fontSize = `${baseSize * 1.5}px`;
+        }
+      });
+
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach(button => {
+        if (button.classList.contains('quiz-option')) {
+          button.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+        } else if (!button.id) {
+          button.style.background = `linear-gradient(135deg, ${config.primary_action_color || defaultConfig.primary_action_color} 0%, ${config.secondary_action_color || defaultConfig.secondary_action_color} 100%)`;
+        }
+      });
+
+      const cards = document.querySelectorAll('.info-card');
+      cards.forEach(card => {
+        card.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                if (window.elementSdk && window.elementSdk.config) {
+                  window.elementSdk.config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                if (window.elementSdk && window.elementSdk.config) {
+                  window.elementSdk.config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                if (window.elementSdk && window.elementSdk.config) {
+                  window.elementSdk.config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                if (window.elementSdk && window.elementSdk.config) {
+                  window.elementSdk.config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                if (window.elementSdk && window.elementSdk.config) {
+                  window.elementSdk.config.secondary_action_color = value;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              if (window.elementSdk && window.elementSdk.config) {
+                window.elementSdk.config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              if (window.elementSdk && window.elementSdk.config) {
+                window.elementSdk.config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["site_subtitle", config.site_subtitle || defaultConfig.site_subtitle],
+          ["lesson_title", config.lesson_title || defaultConfig.lesson_title],
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    loadQuestion();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c1cb50304a7d330',t:'MTc2OTA2MDMyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
